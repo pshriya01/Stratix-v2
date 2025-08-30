@@ -1,5 +1,7 @@
 import * as React from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { Box, Container, Typography, TextField, Button, Divider, IconButton, InputAdornment } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
@@ -146,6 +148,17 @@ const DotIndicator = styled(Box)(({ active }: { active?: boolean }) => ({
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const router = useRouter();
+
+  const handleLogin = () => {
+    // Simulate login and redirect to onboarding
+    router.push('/onboarding');
+  };
+
+  const handleSignUp = () => {
+    // Redirect to onboarding for new users
+    router.push('/onboarding');
+  };
 
   return (
     <>
@@ -254,7 +267,7 @@ export default function LoginPage() {
                 </Typography>
               </Box>
 
-              <Button variant="contained" fullWidth>
+              <Button variant="contained" fullWidth onClick={handleLogin}>
                 Login
               </Button>
 
@@ -283,7 +296,7 @@ export default function LoginPage() {
                 <Divider sx={{ flex: 1, borderColor: '#DCD0E1' }} />
               </Box>
 
-              <Button variant="outlined" fullWidth>
+              <Button variant="outlined" fullWidth onClick={handleSignUp}>
                 Sign up
               </Button>
 

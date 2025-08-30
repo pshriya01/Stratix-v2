@@ -1,5 +1,6 @@
 import * as React from 'react';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import { Box, Typography, Button, Card, CardContent } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { useState } from 'react';
@@ -108,6 +109,7 @@ type UserType = 'influencer' | 'brand' | null;
 
 export default function OnboardingPage() {
   const [selectedType, setSelectedType] = useState<UserType>(null);
+  const router = useRouter();
 
   const handleSelection = (type: UserType) => {
     setSelectedType(type);
@@ -115,8 +117,10 @@ export default function OnboardingPage() {
 
   const handleContinue = () => {
     if (selectedType) {
-      // Navigate to next step or dashboard
+      // Navigate to dashboard based on user type
       console.log('Selected user type:', selectedType);
+      // For now, redirect to home page
+      router.push('/');
     }
   };
 
