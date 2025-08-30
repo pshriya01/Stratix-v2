@@ -1,6 +1,5 @@
 import { Chip, ChipProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import Image from 'next/image';
 
 const StyledChip = styled(Chip)(({ theme }) => ({
   backgroundColor: '#FFF',
@@ -25,26 +24,70 @@ const StyledChip = styled(Chip)(({ theme }) => ({
 
 type SocialPlatform = 'x' | 'youtube' | 'facebook' | 'instagram' | 'tiktok';
 
+const XIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <rect width="18" height="18" rx="2" fill="#000"/>
+    <path d="M7 7L17 17M17 7L7 17" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+  </svg>
+);
+
+const YouTubeIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <rect width="18" height="18" rx="3" fill="#FF0000"/>
+    <path d="M8 12L15 8V16L8 12Z" fill="white"/>
+  </svg>
+);
+
+const FacebookIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <rect width="18" height="18" rx="2" fill="#1877F2"/>
+    <path d="M12 8V11H9V14H12V22H15V14H18L18.5 11H15V9C15 8.5 15.4 8 16 8H18.5V5H16C13.8 5 12 6.8 12 9V8Z" fill="white"/>
+  </svg>
+);
+
+const InstagramIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <defs>
+      <linearGradient id="instagram-gradient">
+        <stop offset="0%" stopColor="#F58529"/>
+        <stop offset="50%" stopColor="#DD2A7B"/>
+        <stop offset="100%" stopColor="#8134AF"/>
+      </linearGradient>
+    </defs>
+    <rect width="18" height="18" rx="5" fill="url(#instagram-gradient)"/>
+    <circle cx="9" cy="9" r="3" stroke="white" strokeWidth="1.5" fill="none"/>
+    <circle cx="13.5" cy="4.5" r="1" fill="white"/>
+  </svg>
+);
+
+const TikTokIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <rect width="18" height="18" rx="3" fill="#000"/>
+    <path d="M8 5V13C8 14.1 7.1 15 6 15S4 14.1 4 13 4.9 11 6 11V9C3.8 9 2 10.8 2 13S3.8 17 6 17 10 15.2 10 13V7C10.9 7.6 12 8 13 8V6C10.8 6 8 5 8 5Z" fill="#FF0050"/>
+    <path d="M13 6V8C12 8 10.9 7.6 10 7V13C10 15.2 8.2 17 6 17S2 15.2 2 13 3.8 9 6 9V11C4.9 11 4 11.9 4 13S4.9 15 6 15 8 14.1 8 13V5" fill="white"/>
+  </svg>
+);
+
 const platformConfig = {
   x: {
     borderColor: '#000',
-    icon: '/images/x-icon.png'
+    icon: XIcon
   },
   youtube: {
     borderColor: '#F00',
-    icon: '/images/youtube-icon.png'
+    icon: YouTubeIcon
   },
   facebook: {
     borderColor: '#0080FF',
-    icon: '/images/facebook-icon.png'
+    icon: FacebookIcon
   },
   instagram: {
     borderColor: '#EEBA3D',
-    icon: '/images/instagram-icon.png'
+    icon: InstagramIcon
   },
   tiktok: {
     borderColor: '#020202',
-    icon: '/images/tiktok-icon.png'
+    icon: TikTokIcon
   }
 };
 
@@ -55,17 +98,11 @@ export interface SocialMediaChipProps extends Omit<ChipProps, 'label'> {
 
 export default function SocialMediaChip({ platform, count, ...props }: SocialMediaChipProps) {
   const config = platformConfig[platform];
-  
+  const IconComponent = config.icon;
+
   return (
     <StyledChip
-      icon={
-        <Image
-          src={config.icon}
-          alt={`${platform} icon`}
-          width={18}
-          height={18}
-        />
-      }
+      icon={<IconComponent />}
       label={count}
       sx={{
         borderColor: config.borderColor
