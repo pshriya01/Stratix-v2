@@ -25,12 +25,11 @@
     "@types/node": "latest",
     "eslint": "latest",
     "eslint-config-next": "latest",
-    "storybook": "latest",
-    "@storybook/react": "latest",
-    "@storybook/addon-essentials": "latest",
-    "@storybook/addon-interactions": "latest",
-    "@storybook/testing-library": "latest",
-    "@storybook/nextjs": "latest",
+    "storybook": "^9.1.3",
+    "@storybook/react": "^9.1.3",
+    "@storybook/addon-essentials": "^9.1.3",
+    "@storybook/addon-interactions": "^9.1.3",
+    "@storybook/nextjs": "^9.1.3",
     "ts-node": "latest"
   }
 }
