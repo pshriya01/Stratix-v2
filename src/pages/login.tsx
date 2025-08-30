@@ -156,8 +156,8 @@ export default function LoginPage() {
   };
 
   const handleSignUp = () => {
-    // Redirect to onboarding for new users
-    router.push('/onboarding');
+    // Redirect to signup page for new users
+    router.push('/signup');
   };
 
   return (

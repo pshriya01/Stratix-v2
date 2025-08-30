@@ -117,10 +117,13 @@ export default function OnboardingPage() {
 
   const handleContinue = () => {
     if (selectedType) {
-      // Navigate to dashboard based on user type
-      console.log('Selected user type:', selectedType);
-      // For now, redirect to home page
-      router.push('/');
+      // Navigate to specific onboarding flow based on user type
+      if (selectedType === 'influencer') {
+        router.push('/influencer-onboarding');
+      } else if (selectedType === 'brand') {
+        // For now, redirect to home page (brand onboarding can be added later)
+        router.push('/');
+      }
     }
   };
 

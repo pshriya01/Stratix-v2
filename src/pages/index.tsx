@@ -54,9 +54,14 @@ export default function HomePage() {
                   Login
                 </Button>
               </Link>
-              <Link href="/onboarding" passHref>
+              <Link href="/signup" passHref>
                 <Button variant="outlined" size="large">
-                  Get Started
+                  Sign Up
+                </Button>
+              </Link>
+              <Link href="/onboarding" passHref>
+                <Button variant="text" size="large" sx={{ color: '#783C91' }}>
+                  Skip to User Selection
                 </Button>
               </Link>
             </Box>
