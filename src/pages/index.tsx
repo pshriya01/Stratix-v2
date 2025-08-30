@@ -49,8 +49,13 @@ export default function HomePage() {
             </Typography>
 
             <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
-              <Link href="/login" passHref>
+              <Link href="/brands" passHref>
                 <Button variant="contained" size="large">
+                  Find Influencers
+                </Button>
+              </Link>
+              <Link href="/login" passHref>
+                <Button variant="outlined" size="large">
                   Login
                 </Button>
               </Link>
@@ -61,7 +66,7 @@ export default function HomePage() {
               </Link>
               <Link href="/onboarding" passHref>
                 <Button variant="text" size="large" sx={{ color: '#783C91' }}>
-                  Skip to User Selection
+                  Get Started
                 </Button>
               </Link>
             </Box>
