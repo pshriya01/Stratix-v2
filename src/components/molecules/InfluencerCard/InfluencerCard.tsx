@@ -4,7 +4,10 @@ import StarIcon from '@mui/icons-material/Star';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import SocialMediaChip from '../../atoms/SocialMediaChip/SocialMediaChip';
 
-const StyledCard = styled(Card)(({ theme }) => ({
+const StyledCard = styled(Card, {
+  shouldForwardProp: (prop) =>
+    !['isTopCreator', 'rating', 'socialMedia', 'tags', 'profileImage', 'coverImage'].includes(prop as string)
+})(({ theme }) => ({
   width: '376px',
   borderRadius: '12px',
   border: '1px solid #DFDFDF',
