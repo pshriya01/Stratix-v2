@@ -277,9 +277,10 @@ export default function PostCampaignPage() {
     if (currentStep === 0) {
       setCurrentStep(1);
     } else {
-      // Submit form
+      // Submit form - redirect to the brand page for this campaign
       console.log('Form submitted:', formData);
-      router.push('/brands');
+      // In a real app, this would be the actual brand ID from the campaign creation response
+      router.push('/brands/brand-1');
     }
   };
 
