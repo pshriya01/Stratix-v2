@@ -375,6 +375,11 @@ export default function BrandOverviewPage() {
     router.push(`/campaigns/${campaignId}`);
   };
 
+  const handleBrandClick = (brandName: string) => {
+    // Stay on the same page since we're already on the brand overview
+    console.log('Brand clicked:', brandName);
+  };
+
   return (
     <>
       <Head>
