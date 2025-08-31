@@ -165,9 +165,11 @@ export default function Header({
           />
 
           {/* Navigation Links */}
-          <NavLink onClick={onPostCampaignClick}>
-            Post Campaign
-          </NavLink>
+          <Link href="/post-campaign" style={{ textDecoration: 'none' }}>
+            <NavLink>
+              Post Campaign
+            </NavLink>
+          </Link>
           
           <NavLink onClick={onMessagesClick}>
             Messages
