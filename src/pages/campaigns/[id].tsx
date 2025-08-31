@@ -621,7 +621,7 @@ export default function CampaignDetailPage() {
           {/* Back Navigation */}
           <BackNavigation>
             <ArrowBackIcon sx={{ width: 24, height: 24, color: '#676767' }} />
-            <Link href="/brands" style={{ textDecoration: 'none' }}>
+            <Link href={`/brands/${mockCampaign.brandName}`} style={{ textDecoration: 'none' }}>
               <BackLink>Back to campaign listing</BackLink>
             </Link>
           </BackNavigation>
