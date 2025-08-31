@@ -195,7 +195,7 @@ export default function BrandsPage() {
   const [searchValue, setSearchValue] = useState('');
 
   const handleInfluencerClick = (influencerId: string) => {
-    router.push(`/influencers/${influencerId}`);
+    router.push(`/brands/${influencerId}`);
   };
 
   const handleSearchChange = (value: string) => {
