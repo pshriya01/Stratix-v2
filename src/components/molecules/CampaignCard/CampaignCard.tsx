@@ -236,7 +236,12 @@ export default function CampaignCard({
                   </BrandName>
                   <OpenInNewIcon sx={{ width: 18, height: 18, color: '#783C91' }} />
                 </BrandSection>
-                <CampaignTitle>{campaignName}</CampaignTitle>
+                <CampaignTitle
+                  onClick={() => onViewDetails?.(id)}
+                  sx={{ cursor: 'pointer', '&:hover': { color: '#783C91' } }}
+                >
+                  {campaignName}
+                </CampaignTitle>
                 <Tags>{tags}</Tags>
               </TitleContent>
 
