@@ -595,6 +595,10 @@ export default function CampaignDetailPage() {
     console.log('Campaign action:', action, campaignId);
   };
 
+  const handleBrandClick = (brandName: string) => {
+    router.push(`/brands/${brandName}`);
+  };
+
   const handleCloseCampaign = () => {
     console.log('Close campaign');
   };
