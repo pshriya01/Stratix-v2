@@ -1,7 +1,10 @@
 import { Chip, ChipProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-const StyledChip = styled(Chip)(({ theme }) => ({
+const StyledChip = styled(Chip, {
+  shouldForwardProp: (prop) =>
+    !['platform', 'count'].includes(prop as string)
+})(({ theme }) => ({
   backgroundColor: '#FFF',
   border: '1px solid #000',
   borderRadius: '8px',
