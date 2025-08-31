@@ -567,6 +567,7 @@ export default function BrandOverviewPage() {
                   <CampaignCard
                     key={campaign.id}
                     {...campaign}
+                    onBrandClick={handleBrandClick}
                     onEdit={handleEditCampaign}
                     onViewDetails={handleViewCampaign}
                     onMenuAction={handleCampaignMenuAction}
