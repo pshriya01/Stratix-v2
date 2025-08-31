@@ -878,6 +878,7 @@ export default function CampaignDetailPage() {
                 <CampaignCard
                   key={campaign.id}
                   {...campaign}
+                  onBrandClick={handleBrandClick}
                   onEdit={handleEditCampaign}
                   onMenuAction={handleCampaignMenuAction}
                 />
