@@ -96,16 +96,14 @@ export interface SocialMediaChipProps extends Omit<ChipProps, 'label'> {
   count: string | number;
 }
 
-export default function SocialMediaChip({ platform, count, ...props }: SocialMediaChipProps) {
+export default function SocialMediaChip({
+  platform,
+  count,
+  sx,
+  ...chipProps
+}: SocialMediaChipProps) {
   const config = platformConfig[platform];
   const IconComponent = config.icon;
-
-  // Filter out custom props to prevent them from being passed to DOM
-  const {
-    platform: _platform,
-    count: _count,
-    ...filteredProps
-  } = props as any;
 
   return (
     <StyledChip
@@ -113,9 +111,9 @@ export default function SocialMediaChip({ platform, count, ...props }: SocialMed
       label={count}
       sx={{
         borderColor: config.borderColor,
-        ...props.sx
+        ...sx
       }}
-      {...filteredProps}
+      {...chipProps}
     />
   );
 }
